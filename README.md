@@ -1,19 +1,4 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/JAY01-CYBER/M3-Play/main/assets/banner.png" width="100%">
-</p>
 
-<h1 align="center">🎧 M3 Play</h1>
-
-<p align="center">
-Powerful • Dynamic • Next-Gen Music Player
-</p>
-
----
-
-## 🚀 Download & Install
-
-<p align="center">
-  <a href="https://github.com/JAY01-CYBER/M3-Play/releases/latest">
     <img src="https://img.shields.io/badge/Download-APK-1DB954?style=for-the-badge&logo=android&logoColor=white" />
   </a>
   
