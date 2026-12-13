@@ -67,6 +67,7 @@ import com.j.m3play.extensions.toMediaItem
 import com.j.m3play.models.MediaMetadata
 import com.j.m3play.models.toMediaMetadata
 import com.j.m3play.playback.ExoDownloadService
+import com.j.m3play.playback.MusicExporter
 import com.j.m3play.playback.queues.ListQueue
 import com.j.m3play.ui.component.DefaultDialog
 import com.j.m3play.ui.component.NewAction
@@ -405,6 +406,34 @@ fun SelectionSongMenu(
                         },
                         modifier = Modifier.clickable {
                             showRemoveDownloadDialog = true
+                        }
+                    )
+                    ListItem(
+                        headlineContent = { Text(text = "Save all to Music folder") },
+                        leadingContent = {
+                            Icon(
+                                painter = painterResource(R.drawable.library_music),
+                                contentDescription = null,
+                            )
+                        },
+                        modifier = Modifier.clickable {
+                            val appContext = context.applicationContext
+                            val songs = songSelection.toList()
+                            kotlinx.coroutines.CoroutineScope(Dispatchers.Main + kotlinx.coroutines.SupervisorJob()).launch {
+                                Toast.makeText(appContext, "Saving ${songs.size} songs…", Toast.LENGTH_SHORT).show()
+                                var ok = 0
+                                var failed = 0
+                                songs.forEach { song ->
+                                    runCatching { MusicExporter.export(appContext, downloadUtil, song) }
+                                        .onSuccess { ok++ }
+                                        .onFailure { failed++ }
+                                }
+                                Toast.makeText(
+                                    appContext,
+                                    "Saved $ok to Music/M3Play" + if (failed > 0) ", $failed failed" else "",
+                                    Toast.LENGTH_LONG,
+                                ).show()
+                            }
                         }
                     )
                 }
